@@ -67,6 +67,13 @@ AtomMotion の電源スイッチは上の面にあります。どちらが ON �
 
 ![電源スイッチと I / O の刻印](images/top_power_switch.jpg)
 
+### 充電
+
+公式ドキュメントによると、AtomMotion の電池は、電源スイッチを ON(I の側)にしたまま、上の AtomS3R カメラキットの USB-C にケーブルをつなぐと充電されます(Grove の端子から 5V を入れても充電できるそうです)。
+電池は 18350 形の 900mAh で、取り外せます。
+
+参考: [ATOMIC Motion ベース v1.2(M5Stack 公式)](https://docs.m5stack.com/ja/products/sku/A090-V12)
+
 ## 書き込み
 
 1. VS Code と、拡張機能の PlatformIO IDE を入れます
