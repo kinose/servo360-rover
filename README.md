@@ -30,10 +30,10 @@ PC とローバーの間は、AtomS3U を USB の ESP-NOW アダプタにして�
 
 | ファイル | 中身 |
 |---|---|
-| `3MF/Servo360Rover_v38_rear_insert.3mf` | Bambu Studio のプロジェクト(印刷の向きと設定入り) |
-| `STL/Servo360Rover_v38_rear_insert.stl` | ほかのスライサー用(3MF と同じ形、同じ向き。76.5 × 58.8 × 45.0 mm) |
+| `3MF/Servo360Rover_v38_rear_insert.3mf` | Bambu Studio のプロジェクト(横に寝かせた向きと、手元の設定入り) |
+| `STL/Servo360Rover_v38_rear_insert.stl` | ほかのスライサー用(3MF と同じ形で、同じく横に寝かせた向き。76.5 × 58.8 × 45.0 mm) |
 
-- 手元では Bambu Lab A1 mini で、PETG、ノズル 0.4 mm、積層 0.2 mm、壁 5 周、インフィル 15% で印刷しました
+- 手元では横に寝かせて、Bambu Lab A1 mini で、PETG、ノズル 0.4 mm、積層 0.2 mm、壁 5 周、インフィル 15% で印刷しました
 - サポートはツリー(自動)、角だけのブリム(ブリムイヤー)を付けました
 
 ## 組み立て
