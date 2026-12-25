@@ -21,7 +21,7 @@ PC とローバーの間は、AtomS3U を USB の ESP-NOW アダプタにして�
   - ドキュメント: [M5Stack 公式](https://docs.m5stack.com/en/products/sku/A090-V12)
 - M5Stack Servo Kit 360° × 2。タイヤはキットに付いているものを使います
   - 販売: [スイッチサイエンス](https://www.switch-science.com/products/6479)
-- 印刷のブラケット 1 個(`3MF/` か `STL/` を 3D プリント)。AtomMotion に留める半ピンも一緒に印刷されます
+- 印刷のブラケット 1 個(`3MF/` か `STL/` を 3D プリント)
 - PC から動かすとき: M5Stack AtomS3U(ESP-NOW アダプタ)
 
 ![部品一式](images/parts.jpg)
@@ -40,7 +40,7 @@ PC とローバーの間は、AtomS3U を USB の ESP-NOW アダプタにして�
 
 ネジは使いません。
 
-1. ブラケットの半ピン 2 本を、AtomMotion の背面の LEGO 穴に押し込みます
+1. ブラケットの 2 本のピンを、AtomMotion の背面の 2 つの穴に押し込みます
 
 ![ブラケットを付けたところ](images/step1_bracket.jpg)
 
