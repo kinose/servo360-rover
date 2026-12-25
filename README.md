@@ -1,7 +1,7 @@
 # Servo360 Rover
 
 M5Stack AtomS3R カメラキットと ATOMIC Motion ベースに、360° サーボを 2 個付けた、2 輪の小さなローバーです。
-PC から ESP-NOW で動かして、カメラの映像を PC の窓で見られます。
+PC から ESP-NOW で動かして、カメラの映像を PC の画面で見られます。
 
 ![完成品](images/rover_front_angle.jpg)
 
@@ -86,16 +86,28 @@ AtomMotion の電源スイッチは上の面にあります。どちらが ON �
 
 ## PC から動かす
 
-AtomS3U に [ESP-NOW アダプタ](https://github.com/kinose/atoms3u-espnow-bridge)のファームを書いて、PC に挿しておきます。
+PC とローバーの間は、AtomS3U を ESP-NOW アダプタにして使います。
 
-`pc/` のフォルダでターミナルを開いて、部品を入れてから動かします。`COM9` は AtomS3U の番号に読み替えてください。
+1. AtomS3U に、[ESP-NOW アダプタ](https://github.com/kinose/atoms3u-espnow-bridge)のファームを書き込んで、PC に挿しておきます
+2. VS Code のメニューの「ファイル」→「フォルダーを開く」で、このリポジトリの `pc` フォルダを開きます
+3. メニューの「ターミナル」→「新しいターミナル」を押して、下に開いた欄で、次の 1 行を打って Enter を押します。AtomS3U とやりとりする部品(pyserial)と、映像を出す部品(Pillow)が入ります
 
 ```
 pip install pyserial pillow
+```
+
+4. AtomS3U の COM ポートの番号を、Windows の「デバイス マネージャー」の「ポート (COM と LPT)」で調べます(手元では COM9 でした)
+5. 同じターミナルで、次の 1 行を打ちます。`COM9` は、4 で調べた番号に読み替えてください
+
+```
 python rover_ui.py COM9
 ```
 
-ローバーの電源を入れると、窓が自分でローバーを見つけて、映像が出ます。
+6. ローバーの電源を入れます。操作用のプログラムが、ローバーが流している合図を拾って、自動でつながります。つながると、カメラの映像が出ます
+
+![PC の画面](images/pc_window.jpg)
+
+下の行には、ローバーの MAC、つながっているか(`online`)、電池の電圧、映像の速さ(1 秒のコマ数)、今送っている前後と回る速さ(%)が出ます。つながらないときは `OFFLINE` が赤で出ます。
 
 | キー | 動き |
 |---|---|
