@@ -23,6 +23,7 @@ PC とローバーの間は、AtomS3U を USB の ESP-NOW アダプタにして�
   - 販売: [スイッチサイエンス](https://www.switch-science.com/products/6479)
 - 印刷のブラケット 1 個(`3MF/` か `STL/` を 3D プリント)
 - PC から動かすとき: M5Stack AtomS3U(ESP-NOW アダプタ)
+- PC から動かすとき: Python 3(手元は 3.12)と pyserial(手元は 3.5)、Pillow(手元は 12.3)
 
 ![部品一式](images/parts.jpg)
 
