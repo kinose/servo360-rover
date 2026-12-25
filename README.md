@@ -1,0 +1,123 @@
+# Servo360 Rover
+
+M5Stack AtomS3R カメラキットと ATOMIC Motion ベースに、360° サーボを 2 個付けた、2 輪の小さなローバーです。
+PC から ESP-NOW で動かして、カメラの映像を PC の窓で見られます。
+
+![完成品](images/rover_front_angle.jpg)
+
+| 前から | 後ろから |
+|---|---|
+| ![前](images/rover_front.jpg) | ![後ろ](images/rover_back_cables.jpg) |
+
+PC とローバーの間は、AtomS3U を USB の ESP-NOW アダプタにして使います: https://github.com/kinose/atoms3u-espnow-bridge
+
+## 用意するもの
+
+- M5Stack AtomS3R カメラキット(8MB PSRAM)
+  - 販売: [スイッチサイエンス](https://www.switch-science.com/products/9916)
+  - ドキュメント: [M5Stack 公式](https://docs.m5stack.com/ja/core/AtomS3R%20Cam)
+- M5Stack ATOMIC Motion ベース v1.2(電力モニター付き)。電池は付属のものを使います
+  - 販売: [スイッチサイエンス](https://www.switch-science.com/products/10489)
+  - ドキュメント: [M5Stack 公式](https://docs.m5stack.com/en/products/sku/A090-V12)
+- M5Stack Servo Kit 360° × 2。タイヤはキットに付いているものを使います
+  - 販売: [スイッチサイエンス](https://www.switch-science.com/products/6479)
+- 印刷のブラケット 1 個(`3MF/` か `STL/` を 3D プリント)。AtomMotion に留める半ピンも一緒に印刷されます
+- PC から動かすとき: M5Stack AtomS3U(ESP-NOW アダプタ)
+
+![部品一式](images/parts.jpg)
+
+## 印刷
+
+| ファイル | 中身 |
+|---|---|
+| `3MF/Servo360Rover_v38_rear_insert.3mf` | Bambu Studio のプロジェクト(印刷の向きと設定入り) |
+| `STL/Servo360Rover_v38_rear_insert.stl` | ほかのスライサー用(3MF と同じ形、同じ向き。76.5 × 58.8 × 45.0 mm) |
+
+- 手元では Bambu Lab A1 mini で、PETG、ノズル 0.4 mm、積層 0.2 mm、壁 5 周、インフィル 15% で印刷しました
+- サポートはツリー(自動)、角だけのブリム(ブリムイヤー)を付けました
+
+## 組み立て
+
+ネジは使いません。
+
+1. ブラケットの半ピン 2 本を、AtomMotion の背面の LEGO 穴に押し込みます
+
+![ブラケットを付けたところ](images/step1_bracket.jpg)
+
+2. タイヤを、サーボの軸に付けます。サーボに付いている部品で留めますが、無くても付きます
+3. サーボを後ろから差し込みます。下の段で止まります
+
+| 1 個目 | 2 個とも(下から見たところ) |
+|---|---|
+| ![サーボ 1 個](images/step2_servo.jpg) | ![サーボ 2 個](images/step3_servos_bottom.jpg) |
+
+4. サーボのケーブルを、後ろから見て左を S2、右を S4 に挿します。余ったケーブルは、背面の上と下のフックに巻きます。手元では上下とも 2 回ずつ巻きました
+
+![ケーブルの巻き方](images/step4_cables.jpg)
+
+| 左から | 右から |
+|---|---|
+| ![左](images/side_left.jpg) | ![右](images/side_right.jpg) |
+
+5. AtomS3R カメラキットを、カメラを前に向けて AtomMotion の上に挿します
+
+![挿す前](images/step5_atoms3r.jpg)
+
+### 電源スイッチ
+
+AtomMotion の電源スイッチは上の面にあります。どちらが ON か分かりにくいので、ブラケットの上の面に I / O を刻んであります。スイッチを I の側に動かすと ON です。
+
+![電源スイッチと I / O の刻印](images/top_power_switch.jpg)
+
+## 書き込み
+
+1. VS Code と、拡張機能の PlatformIO IDE を入れます
+2. このページの「Code」→「Download ZIP」でダウンロードして、展開します
+3. PlatformIO のホームの「Open Project」で、展開したフォルダを開きます
+4. AtomS3R カメラキットを USB で PC につなぎます
+5. 画面の下のバーの「→」(Upload)を押します
+
+ライブラリやツールの版は `platformio.ini` で固定してあります。ほかの版では試していません。
+
+## PC から動かす
+
+AtomS3U に [ESP-NOW アダプタ](https://github.com/kinose/atoms3u-espnow-bridge)のファームを書いて、PC に挿しておきます。
+
+`pc/` のフォルダでターミナルを開いて、部品を入れてから動かします。`COM9` は AtomS3U の番号に読み替えてください。
+
+```
+pip install pyserial pillow
+python rover_ui.py COM9
+```
+
+ローバーの電源を入れると、窓が自分でローバーを見つけて、映像が出ます。
+
+| キー | 動き |
+|---|---|
+| ↑ / W、↓ / S | 前、後ろ |
+| ← / A、→ / D | その場で回る(↑ と一緒に押すと曲がる) |
+| Shift | 押している間は遅く |
+| Space | 止まる |
+| V | 映像の入・切 |
+| Esc | 終わる |
+
+映像は、最後に話しかけてきた相手にだけ届きます。ほかのリモコンと同時に使うと、映像を取り合います。
+
+## 調整(USB シリアル、115200 bps)
+
+サーボは個体ごとに、止まる点や回る向きが少しずつ違います。止めたはずなのに回り続けるときは、PlatformIO のシリアルモニタから合わせてください。設定はローバーの中に残ります。
+
+| コマンド | 内容 |
+|---|---|
+| `info` | 今の設定と状態 |
+| `center L\|R <µs>` | 止まる点(回り続けるときに合わせる) |
+| `dir L\|R <1\|-1>` | 回る向き |
+| `span <µs>` | 速さ 100% のパルスの幅(初めは 500) |
+| `ch <左 1-4> <右 1-4>` | サーボのポート(初めは 2 と 4) |
+| `m <左 %> <右 %>` | 1 秒だけ回す(確かめる用) |
+| `reset` | 初めの設定に戻す |
+
+## ライセンス
+
+- プログラム(`src/`、`pc/`、`platformio.ini`): MIT License(`LICENSE`)
+- ブラケットの 3MF と STL、写真(`3MF/`、`STL/`、`images/`): CC BY-NC 4.0(作者を表示すれば、営利目的以外で自由に使えます)
