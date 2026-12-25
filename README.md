@@ -39,7 +39,7 @@ PC とローバーの間は、AtomS3U を USB の ESP-NOW アダプタにして�
 
 ## 組み立て
 
-1. ブラケットの 2 本のピンを、AtomMotion の背面の 2 つの穴に押し込みます
+1. ブラケットを、AtomMotion の背面に押し込んで付けます
 
 ![ブラケットを付けたところ](images/step1_bracket.jpg)
 
